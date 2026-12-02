@@ -33,6 +33,36 @@
       "file": "repos/ai-llm/adhd.md"
     },
     {
+      "name": "agent_skills",
+      "repo_url": "https://github.com/janestreet/agent_skills",
+      "article_url": [],
+      "category": "ai-llm",
+      "tags": [
+        "Agent",
+        "Skill",
+        "SKILL.md",
+        "教学",
+        "苏格拉底式提问",
+        "间隔复习",
+        "JaneStreet",
+        "Prompt"
+      ],
+      "language": "Markdown",
+      "stars": 13938,
+      "status": "实践",
+      "date_added": "2026-12-02",
+      "sections": {
+        "__lead__": "",
+        "一句话": "Jane Street 从内部仓库导出的 Agent Skill 合集——整个仓库只有**一个技能** `socratic-tutor`，把模型变成严格的私人导师：先诊断你的水平，再用反问把你逼到真正掌握，而不是把答案讲给你听。",
+        "内容与亮点": "- **反「一次性问答」的护栏**：开头就判定意图，`explain X` / `what is X` 这类问题直接正常回答，不启动教学循环；意图模糊时先问一句「要快速答案，还是真的教你」，理由是「误启动的代价是不想要的测验，确认的代价是一个字」\n- **会话结构**：拆 4–10 个子技能（宽泛主题拆两级树）→ 3–5 题诊断定位 → 展示技能图 → 让用户决定从哪开始\n- **技能图用 0–5 级量化**：`0 没听过 / 1 听过 / 2 能跟着做 / 3 有人帮能做 / 4 能独立做 / 5 能教人、能处理边界`，每次升级后用 ASCII 进度条重画一次\n- **教学循环的硬规则**：一次只问一个问题，问完立刻停、不加提示；答错不给答案，改用更窄的问题暴露矛盾，连错 2–3 次才解释，解释完立刻换角度重测同一概念；答对时偶尔扮演魔鬼代言人（「你确定？那 X 情况呢？」）\n- **要实际输出，不要描述**：有工具可用时布置实操（「写一条查询……」「预测这段代码打印什么」），并检查真实输出而不是用户对自己答案的转述\n- **配套流程**：间隔复习与结课测评；评估规则单独一节且明确要求「严格」\n- **体量与星数严重不匹配**：13.9k stars 对应仓库里 **7 个文件、一个 5.2 KB 的 `SKILL.md`**，星数主要来自 Jane Street 这家做市商的名字，不是内容体量\n- **维护姿态**：明确说只导出内部在用的技能，不接受新技能 PR、也不接受改动现有文本的 PR（改了就自己留副本）；只有一个 `.ocamlformat` 暴露了内部技术栈",
+        "如何使用": "```bash\ngit clone https://github.com/janestreet/agent_skills\ncp -R agent_skills/socratic-tutor ~/.claude/skills/     # 任何认 SKILL.md 格式的 agent 都行\n```\n之后直接说「teach me <主题>」「tutor me」「quiz me」「drill me」「help me master」触发。纯聊天机器人没有技能目录时，把 `SKILL.md` 正文贴进系统提示词或对话开头，再说明要学什么即可。\n\n本机已装到 `~/.claude/skills/socratic-tutor/`（`~/.agents/skills` 是指向它的软链，Claude Code / Codex / DSH 共用）。",
+        "对我的价值": "我一直在啃新领域（RWA 的合规与清算结构、链上基础设施、新模型架构），缺的从来不是资料，是**「我以为我懂了」的自我欺骗**。这个技能的价值就在于它不给答案：答错时逼我自己找出推理里的矛盾，答对时还要顶住反问。对需要建立可复算理解的领域（尤其是涉及资金口径的部分）比读十篇综述管用。同时它是一份很好的「SKILL.md 怎么写才不啰嗦」的范例——5 KB 里塞下护栏、流程、评估规则和渲染格式，没有一句废话。",
+        "实践心得（待实践）": "> 2026-12-02 已安装，实际使用效果与踩坑待回填。"
+      },
+      "body": "## 一句话\nJane Street 从内部仓库导出的 Agent Skill 合集——整个仓库只有**一个技能** `socratic-tutor`，把模型变成严格的私人导师：先诊断你的水平，再用反问把你逼到真正掌握，而不是把答案讲给你听。\n\n## 内容与亮点\n- **反「一次性问答」的护栏**：开头就判定意图，`explain X` / `what is X` 这类问题直接正常回答，不启动教学循环；意图模糊时先问一句「要快速答案，还是真的教你」，理由是「误启动的代价是不想要的测验，确认的代价是一个字」\n- **会话结构**：拆 4–10 个子技能（宽泛主题拆两级树）→ 3–5 题诊断定位 → 展示技能图 → 让用户决定从哪开始\n- **技能图用 0–5 级量化**：`0 没听过 / 1 听过 / 2 能跟着做 / 3 有人帮能做 / 4 能独立做 / 5 能教人、能处理边界`，每次升级后用 ASCII 进度条重画一次\n- **教学循环的硬规则**：一次只问一个问题，问完立刻停、不加提示；答错不给答案，改用更窄的问题暴露矛盾，连错 2–3 次才解释，解释完立刻换角度重测同一概念；答对时偶尔扮演魔鬼代言人（「你确定？那 X 情况呢？」）\n- **要实际输出，不要描述**：有工具可用时布置实操（「写一条查询……」「预测这段代码打印什么」），并检查真实输出而不是用户对自己答案的转述\n- **配套流程**：间隔复习与结课测评；评估规则单独一节且明确要求「严格」\n- **体量与星数严重不匹配**：13.9k stars 对应仓库里 **7 个文件、一个 5.2 KB 的 `SKILL.md`**，星数主要来自 Jane Street 这家做市商的名字，不是内容体量\n- **维护姿态**：明确说只导出内部在用的技能，不接受新技能 PR、也不接受改动现有文本的 PR（改了就自己留副本）；只有一个 `.ocamlformat` 暴露了内部技术栈\n\n## 如何使用\n```bash\ngit clone https://github.com/janestreet/agent_skills\ncp -R agent_skills/socratic-tutor ~/.claude/skills/     # 任何认 SKILL.md 格式的 agent 都行\n```\n之后直接说「teach me <主题>」「tutor me」「quiz me」「drill me」「help me master」触发。纯聊天机器人没有技能目录时，把 `SKILL.md` 正文贴进系统提示词或对话开头，再说明要学什么即可。\n\n本机已装到 `~/.claude/skills/socratic-tutor/`（`~/.agents/skills` 是指向它的软链，Claude Code / Codex / DSH 共用）。\n\n## 对我的价值\n我一直在啃新领域（RWA 的合规与清算结构、链上基础设施、新模型架构），缺的从来不是资料，是**「我以为我懂了」的自我欺骗**。这个技能的价值就在于它不给答案：答错时逼我自己找出推理里的矛盾，答对时还要顶住反问。对需要建立可复算理解的领域（尤其是涉及资金口径的部分）比读十篇综述管用。同时它是一份很好的「SKILL.md 怎么写才不啰嗦」的范例——5 KB 里塞下护栏、流程、评估规则和渲染格式，没有一句废话。\n\n## 实践心得（待实践）\n> 2026-12-02 已安装，实际使用效果与踩坑待回填。",
+      "file": "repos/ai-llm/agent_skills.md"
+    },
+    {
       "name": "diagram-design",
       "repo_url": "https://github.com/cathrynlavery/diagram-design",
       "article_url": [
@@ -67,6 +97,38 @@
       },
       "body": "## 一句话\nDiagram Design 是一个适配 Claude Code、Codex、GitHub Copilot、Factory Droid、Pi 等 AI 编程工具的图表制作 **Agent Skill**，内置 42 种图表类型，专画「编辑级质感」的自包含 HTML+SVG 图——不是一眼假的 AI 生成图，也拒绝 Mermaid 的随手感。\n\n## 内容与亮点\n- **核心能力**：42 种图表类型（架构图、流程图、时序图、状态机、ER 图、泳道图、雷达图、桑基图、Wardley 地图、用户旅程图、部署图、UML 类图、数据库表结构图、甘特图、散点图、热力图、瀑布图、鱼骨图、看板、故事地图、依赖图、架构差异图、爆炸轴测图、轴测平面图、极性图等），每种提供 **简约浅色 / 简约深色 / 完整版编辑样式** 3 套静态变体\n- **自包含输出**：生成单个 HTML 文件（内嵌 **SVG**），双击浏览器即开，**无构建步骤、不依赖 JS 和外部图片资源**\n- **语义化模式**：把「行为」与「布局」解耦——队列、策略链路、信任边界这类语义，可以套用最接近的既有类型，不必为每种语义新增图型\n- **可选动效**：静态 HTML 仍是默认输出，仅在有「有序列讲解」需求时才启用 **无障碍友好的动效** 变体\n- **无障碍默认开启**：每套模板的内联 SVG 都带 `role=\"img\"`、可解析的 `aria-labelledby`、首子元素 `<title>` / `<desc>`；ID 按图表与变体加前缀，多个 SVG 导出可安全内联到同一页面而不撞无障碍名称\n- **品牌风格匹配**：一句话让图自动抓取网站首页提取主色调与字体、映射成语义化角色（`paper` / `ink` / `muted` / `accent` / `link`）并统一套用，内置 **WCAG AA 对比度检查**（9–12px 图表尺寸下不达标会给出调整值并说明原因）；输出 **fidelity receipt** 记录采样 URL、颜色角色、字体族与字重、字体来源 URL、降级情况，公开站点字体直接使用并在渲染后校验，不静默替换成系统字体\n- **品牌档案（多客户）**：把一次 onboarding 结果存成具名 profile，在客户项目根加一个含 `profile: <slug>` 的 `.diagram-design` 标记文件即可挂载；标记项目直接读 `~/.diagram-design/profiles/<slug>.md`，多个工作区可用不同品牌而互不覆盖\n- **首次运行闸门**：在新项目里首次出图时，若 `style-guide.md` 仍是默认值，Skill 会停下来问「跑 onboarding / 手填 token / 就用默认」，不会把默认皮肤默默塞进有品牌规范的项目\n- **导入重绘**：读取已有 **Draw.io / Mermaid / Excalidraw** 源文件，用同一套设计系统重画（内容不变、风格换新），4 个维度可调：输出格式（HTML/SVG/PNG）、尺寸、细节程度、目标受众\n- **多 Agent 支持**：Claude Code / Codex / GitHub Copilot / Factory Droid / Pi / Kiro / OpenCode / Claude Cowork 均有原生安装路径，其余 Agent Skills 宿主（Cursor、Cline、Amp、Gemini CLI、Windsurf、Zed 等）可用跨宿主 CLI `npx skills add` 一把装\n- **适用**：技术文档、产品方案里需要架构图 / 流程图 / 时序图等配图的场景\n\n## 如何使用\n按各 Agent 安装（官方构建只出自本仓库；LittleMight 发布的是插件市场目录，同名其他来源均为非官方副本）：\n```bash\n# Claude Code\n/plugin marketplace add cathrynlavery/diagram-design\n/plugin install diagram-design@diagram-design\n# 装完跑一次 /plugin → Marketplaces → 选中 diagram-design → Enable auto-update\n# （CC 对第三方市场默认关闭自动更新）\n\n# Codex\ncodex plugin marketplace add cathrynlavery/diagram-design\ncodex plugin add diagram-design@diagram-design\n\n# GitHub Copilot\ncopilot plugin marketplace add cathrynlavery/diagram-design\ncopilot plugin install diagram-design@diagram-design\n\n# Factory Droid\ndroid plugin marketplace add https://github.com/cathrynlavery/diagram-design\ndroid plugin install diagram-design@diagram-design --scope user\n\n# Pi\npi install https://github.com/cathrynlavery/diagram-design\n\n# 其余 Agent Skills 宿主（Cursor / Cline / Amp / Gemini CLI / Windsurf / Zed…）\nnpx skills add cathrynlavery/diagram-design\n```\n使用：自然语言直接描述，如 `/diagram-design 帮我画一个架构图：前端、后端、数据库、Redis 缓存`；让图匹配品牌风格只需说 `帮 diagram-design 接入 https://yoursite.com 的品牌风格`。\n想直接改 `references/style-guide.md` 而不被包更新覆盖，用可编辑安装（clone 后 symlink 内层 skill）：\n```bash\ngit clone git@github.com:cathrynlavery/diagram-design.git ~/code/diagram-design\nln -s ~/code/diagram-design/skills/diagram-design ~/.claude/skills/diagram-design\n```\n本地翻图：打开 `skills/diagram-design/assets/index.html`，或线上画廊 [cathrynlavery.github.io/diagram-design](https://cathrynlavery.github.io/diagram-design/)（项目站 diagramdesign.dev）。\n依赖：上述任一宿主；生成结果本身零额外依赖。仓库另有 `PRIVACY.md` 说明该 Skill 会发送哪些网络请求。\n\n## 对我的价值\n用 Claude Code 做投研与项目文档时，架构图 / 流程图 / 时序图是高频配图需求。相比 Mermaid 的无设计感，它能产出与品牌调性一致的编辑级图表，还能把已有 Draw.io / Mermaid / Excalidraw 图一键重绘。**品牌档案**机制对我尤其实用：投研内容往往跨多个主题 / 客户，一次 onboarding 存成 profile，各项目用 `.diagram-design` 标记挂载，就不必反复调色。值得实践：先装 skill，拿一个投研框架图或系统架构图试画，验证风格统一度、对比度检查与 fidelity receipt 的实际体验。\n\n## 更新记录\n- **2026-10-09 复查**：Stars 28,047 → **46,504**；图表类型 38 → **42** 种；宿主从 4 个扩到 8 个（新增 **GitHub Copilot、Kiro、OpenCode、Claude Cowork**）+ 通用 `npx skills add` 路径；新增线上画廊与项目站 diagramdesign.dev；默认分支 `main`，MIT 协议，版本 v2.5.10。功能上补入：**语义化模式**（行为与布局解耦，2.3）、**可选无障碍动效**（2.3）、**品牌档案 / 首次运行闸门 / fidelity receipt**、**无障碍默认开启**（SVG 带 `role=\"img\"` + `aria-labelledby`）、**架构差异图 / 爆炸轴测图 / 轴测平面图 / 热力图 / 瀑布图 / 极性图**等新图型，以及 v2.5.10 一次性加进的十种布局语法（桑基、鱼骨、Wardley、看板、用户旅程、部署、依赖图、UML 类图、故事地图、数据库结构）。\n- **2026-08-28 入库**：初始条目。\n\n## 实践心得（待实践）\n>",
       "file": "repos/ai-llm/diagram-design.md"
+    },
+    {
+      "name": "dsh-superagent",
+      "repo_url": "https://github.com/deepseek-ai/dsh-superagent-prototype",
+      "article_url": [],
+      "category": "ai-llm",
+      "tags": [
+        "DeepSeek",
+        "DSH",
+        "Bundle",
+        "Agent",
+        "自动化",
+        "授权模型",
+        "GitHub",
+        "飞书",
+        "Work-Item",
+        "TypeScript"
+      ],
+      "language": "TypeScript",
+      "stars": 25019,
+      "status": "研究",
+      "date_added": "2026-12-02",
+      "sections": {
+        "__lead__": "",
+        "一句话": "DeepSeek 官方的**自主编码 Agent 研究原型**：以 DSH（DeepSeek Harness）**bundle** 形式安装，监听一个 GitHub 仓库（可选加飞书），把「被允许的人提的活」变成**工单（Ticket）**，在自己的会话和目录里执行，最后回到原对话交付 PR。",
+        "内容与亮点": "- **完整领域模型**：`Source → Trigger → Ticket → Session → Delivery` 一条链路，每个对象都有状态机；不是「收到 webhook 就开干」的脚本，而是有工单生命周期的服务\n- **授权模型是核心**：谁能要求干活由 **Policy 白名单**决定（默认只有 operator 本人）；`observe` 模式只记录「本来会做什么」而不执行，用来观察 Agent 行为再收紧权限；拒绝路径也是显式设计的一环\n- **执行隔离**：每个 Ticket 开自己的 DSH Session 与工作目录，独立分支（默认前缀 `agent/`），persona / prompt 按 `orchestrator` / `worker` / `handoff` 分层\n- **注意力预算**：设计原则写在 `docs/000-philosophy.md`——「尽可能少占用人的注意力，产出尽可能多的价值」，所以只在被要求或团队写下的规则允许时才行动，只在有人必须决策时才说话；Web panel 显示「什么需要人」\n- **文档即设计（9 篇，约 180 KB）**：`000 philosophy` / `001 domain` / `002 authorization`（13 KB 授权模型）/ `003 execution`（17 KB 执行）/ `004 prompts` / `005 panel`（人的注意力怎么管）/ `006 deployment`（23 KB 部署运维）/ `007 architecture`（70 KB 架构）/ `008 cookbook`（加 Source）\n- **bundle 结构参考**：`package.json` 声明 `dsh.bundle.patch = cordis.patch.yml`，patch 里 insert `dsh-superagent` / `-github` / `-feishu`（默认 disabled）三个插件，再加一个**专用 agent preset**（`dsh-superagent-worker`，前台命令超 5 秒转后台、只给执行所需工具）\n- **附带两个 skill**：`skills/dsh-superagent-github`、`skills/dsh-superagent-feishu`，教 agent 怎么用对应 CLI\n- **它就是研究代码**：README 自述「research prototype for reference only」，大量工程由 coding agent 完成，风格与工程实践可能不一致",
+        "如何使用": "```bash\n# 依赖：Node 22.19+ / 24+、pnpm、git 2.32+、tmux、Python 3.8+、gh CLI 2.48+、DSH 在 package.json 的 engines.dsh 范围内\ngit clone https://github.com/deepseek-ai/dsh-superagent-prototype\ncd dsh-superagent-prototype && pnpm install && pnpm build\n```\n官方推荐的装法是「让 agent 读 SETUP.md 陪你装」——它一次问一个问题（Sources、仓库、机器人账号、谁能提活、clone 位置、commit 身份、要不要自动 merge），收齐后给一份计划，确认后才执行。默认建一个**独立 profile `superagent`**（Web profile 的副本，端口 3082，stateDir 单独），并每小时从你自己的 profile 检查它是否活着。\n\n三个前置条件值得先说清：需要一个**独立的 GitHub 机器人账号**（不能是本人，所有提交署它的名）；需要 `tmux` 常驻；`engines.dsh` 写的是 `^0.2.1-alpha.2`，装到更新版本的 DSH 上会被版本检查卡住。",
+        "对我的价值": "**装不如读。** 功能上和我在跑的 `agent-autoloop`（事件 → agent 会话 → 卡片）高度重叠，再装一套等于两个调度器抢同一批 webhook，还得再养一个常驻进程和一个机器人账号。真正值钱的是它的**授权模型与工单生命周期**：policy 白名单怎么划、`observe` 模式怎么让人先看清行为再放权、什么时候才该打扰人——这三块可以直接搬进 autoloop 的规则设计。`cordis.patch.yml` 也是一份现成的「DSH bundle 长什么样」的实例，写自己的 bundle 时可以对着抄。\n\n逐节拆解另有笔记：`docs/dsh-superagent-notes.md`（约 4700 字，含领域模型状态机、admission 三格规则表、三种 accept mode 对照、工程取舍，以及 8 条可直接搬到「一个人的自动化中台」的设计）。",
+        "实践心得（待实践）": "> 用户手动实践后，把踩坑、结论、是否推荐写在这里。未实践前保留「待实践」。"
+      },
+      "body": "## 一句话\nDeepSeek 官方的**自主编码 Agent 研究原型**：以 DSH（DeepSeek Harness）**bundle** 形式安装，监听一个 GitHub 仓库（可选加飞书），把「被允许的人提的活」变成**工单（Ticket）**，在自己的会话和目录里执行，最后回到原对话交付 PR。\n\n## 内容与亮点\n- **完整领域模型**：`Source → Trigger → Ticket → Session → Delivery` 一条链路，每个对象都有状态机；不是「收到 webhook 就开干」的脚本，而是有工单生命周期的服务\n- **授权模型是核心**：谁能要求干活由 **Policy 白名单**决定（默认只有 operator 本人）；`observe` 模式只记录「本来会做什么」而不执行，用来观察 Agent 行为再收紧权限；拒绝路径也是显式设计的一环\n- **执行隔离**：每个 Ticket 开自己的 DSH Session 与工作目录，独立分支（默认前缀 `agent/`），persona / prompt 按 `orchestrator` / `worker` / `handoff` 分层\n- **注意力预算**：设计原则写在 `docs/000-philosophy.md`——「尽可能少占用人的注意力，产出尽可能多的价值」，所以只在被要求或团队写下的规则允许时才行动，只在有人必须决策时才说话；Web panel 显示「什么需要人」\n- **文档即设计（9 篇，约 180 KB）**：`000 philosophy` / `001 domain` / `002 authorization`（13 KB 授权模型）/ `003 execution`（17 KB 执行）/ `004 prompts` / `005 panel`（人的注意力怎么管）/ `006 deployment`（23 KB 部署运维）/ `007 architecture`（70 KB 架构）/ `008 cookbook`（加 Source）\n- **bundle 结构参考**：`package.json` 声明 `dsh.bundle.patch = cordis.patch.yml`，patch 里 insert `dsh-superagent` / `-github` / `-feishu`（默认 disabled）三个插件，再加一个**专用 agent preset**（`dsh-superagent-worker`，前台命令超 5 秒转后台、只给执行所需工具）\n- **附带两个 skill**：`skills/dsh-superagent-github`、`skills/dsh-superagent-feishu`，教 agent 怎么用对应 CLI\n- **它就是研究代码**：README 自述「research prototype for reference only」，大量工程由 coding agent 完成，风格与工程实践可能不一致\n\n## 如何使用\n```bash\n# 依赖：Node 22.19+ / 24+、pnpm、git 2.32+、tmux、Python 3.8+、gh CLI 2.48+、DSH 在 package.json 的 engines.dsh 范围内\ngit clone https://github.com/deepseek-ai/dsh-superagent-prototype\ncd dsh-superagent-prototype && pnpm install && pnpm build\n```\n官方推荐的装法是「让 agent 读 SETUP.md 陪你装」——它一次问一个问题（Sources、仓库、机器人账号、谁能提活、clone 位置、commit 身份、要不要自动 merge），收齐后给一份计划，确认后才执行。默认建一个**独立 profile `superagent`**（Web profile 的副本，端口 3082，stateDir 单独），并每小时从你自己的 profile 检查它是否活着。\n\n三个前置条件值得先说清：需要一个**独立的 GitHub 机器人账号**（不能是本人，所有提交署它的名）；需要 `tmux` 常驻；`engines.dsh` 写的是 `^0.2.1-alpha.2`，装到更新版本的 DSH 上会被版本检查卡住。\n\n## 对我的价值\n**装不如读。** 功能上和我在跑的 `agent-autoloop`（事件 → agent 会话 → 卡片）高度重叠，再装一套等于两个调度器抢同一批 webhook，还得再养一个常驻进程和一个机器人账号。真正值钱的是它的**授权模型与工单生命周期**：policy 白名单怎么划、`observe` 模式怎么让人先看清行为再放权、什么时候才该打扰人——这三块可以直接搬进 autoloop 的规则设计。`cordis.patch.yml` 也是一份现成的「DSH bundle 长什么样」的实例，写自己的 bundle 时可以对着抄。\n\n逐节拆解另有笔记：`docs/dsh-superagent-notes.md`（约 4700 字，含领域模型状态机、admission 三格规则表、三种 accept mode 对照、工程取舍，以及 8 条可直接搬到「一个人的自动化中台」的设计）。\n\n## 实践心得（待实践）\n> 用户手动实践后，把踩坑、结论、是否推荐写在这里。未实践前保留「待实践」。",
+      "file": "repos/ai-llm/dsh-superagent.md"
     },
     {
       "name": "handraw-style",
@@ -189,6 +251,42 @@
       },
       "body": "## 一句话\n教 Agent 如何设计「有原生感」的跨平台桌面应用的 Skill——蒸馏自 **Raycast 2.0** 深度拆解和对 Raycast Beta.app 的逆向工程。\n\n## 内容与亮点\n- **核心能力**：让 AI 设计出的桌面应用在 **macOS 和 Windows** 上都感觉像原生应用,而非网页套壳\n- **八大架构原则**：提炼桌面应用设计的核心准则\n- **四层架构**：给出跨平台应用的层次化结构\n- **WebKit / WebView2 生存指南**：处理嵌入式 webview 的实战经验\n- **75 项上线审计清单**（ship audit）：上线前的逐项检查\n- **两大用途**：重构现有应用使其更具原生感、从零开发跨平台原生体验应用\n\n## 如何使用\n```bash\n# 作为 Agent Skill 安装/引用（按 README）\n```\n\n## 对我的价值\n做桌面应用 / Electron / Tauri 项目时,「避免 AI 应用一股网页味」的实操参照。尤其适合从 web 技术栈做跨平台桌面产品时,学习如何让界面和行为贴近系统原生规范。\n\n## 实践心得（待实践）\n>",
       "file": "repos/ai-llm/native-feel-skill.md"
+    },
+    {
+      "name": "rea-video",
+      "repo_url": "https://github.com/JuneYaooo/rea-video",
+      "article_url": [
+        "https://www.reavideo.ai",
+        "https://videomd.github.io/videomd/"
+      ],
+      "category": "ai-llm",
+      "tags": [
+        "Agent",
+        "Skill",
+        "视频逆向",
+        "分镜拆解",
+        "ffmpeg",
+        "VLM",
+        "VIDEO.md",
+        "AIGC检测",
+        "字幕OCR",
+        "Remotion",
+        "Python"
+      ],
+      "language": "Python",
+      "stars": 15534,
+      "status": "收藏",
+      "date_added": "2026-12-02",
+      "sections": {
+        "__lead__": "",
+        "一句话": "视频制作的**逆向工程工具**——把一条视频逐镜头拆开，判定每一镜是实拍、AI 生成、3D 渲染还是代码模板渲染，再给出可执行的复刻方案；以 **Agent Skill + CLI** 形式交付，产物是给 agent 读的分层 `VIDEO.md` 和给人看的 `report.html`。",
+        "内容与亮点": "- **11 类镜头来源判定**：实拍 / 影视片段 / AI 视频 / 数字人 / 3D 渲染 / 2D 动画 / 定格动画 / 代码模板渲染 / 录屏截图 / 静态图推拉 / 静帧；实拍镜头再判有没有被 AI 加工（换脸、对口型、风格化、换背景），填进 `ai_edits`\n- **后期叠加层**：逐句字幕时间轴（可导 SRT / ASS）、颜色描边关键词高亮、花字、章节牌、贴纸 / GIF / 表情包 / 画中画、版式模板，以及哪些音效卡在文字弹出上\n- **声音分层**：人声是 TTS 还是真人、BGM 风格 / BPM / 段落、音效的时间点与对应画面事件、切镜是否卡拍；重点是判断**声音是 AI 生成还是现成素材**，不确定就标「待确认」并给确认方法\n- **双产物 + 分层阅读**：`VIDEO.md`（卡片 + 概览 + 地图，约 2k token 先读，再按需展开 `video/timeline.md` → `video/shots/<编号>.md`）给 agent，`report.html` / PDF 给人；明确要求「不要读几十万字的 `breakdown.json`」\n- **证据优先原则**：每个结论必须带证据，判不了就写「实拍还是 AI 待确认（倾向 AI 70%）」，禁止编一个确定答案\n- **VLM 可选不强制**：不配 VLM 靠像素统计、帧率、OCR、元数据也能跑完，只是实拍 / AI / 3D 的区分明显变弱；agent 自己能看图时就是这次的 VLM\n- **魔术 / 高光专项**：逐帧找魔术揭秘的变化点并给慢放片段；可按需抓反转、高潮、穿帮\n- **工程体量**：988 个文件，`skills/rea-video/SKILL.md` 22 KB + 11 篇 `references/`（taxonomy 16 KB、remake、audio、review、setup 等），一个 Python CLI 承载确定性部分（ffmpeg 抽帧、OCR、ASR、镜头检测），skill 承载判断",
+        "如何使用": "```bash\n# 依赖：ffmpeg、Python ≥ 3.10（可选 [ocr] 字幕识别、[asr] 语音识别）\npipx install \"rea-video[ocr] @ git+https://github.com/JuneYaooo/rea-video\"\nrea-video --help\n```\n```bash\n# ① 小格总览图定切点 ② 拆解 ③ 看紧凑摘要\nrea-video survey ref.mp4 -o out/ref\nrea-video decompose ref.mp4 -o out/ref --env-file .env --vlm --lang zh --ocr-lang zh\nrea-video summary out/ref/breakdown.json\n```\n装 Skill 有两种：仓库带 `.agents/plugins/marketplace.json` / `.claude-plugin` / `.codex-plugin` 三套清单，可直接 `claude plugin marketplace add` / `codex plugin marketplace add`；也可以 `bash scripts/install_skill.sh` 把 `skills/rea-video` 链到各 agent 的技能目录。VLM 走 `GEMINI_API_KEY` 或 `REA_VLM_BASE_URL` / `REA_VLM_API_KEY` / `REA_VLM_MODEL`（可逗号分隔多个模型，前一个失败自动换下一个），密钥只放 `.env`，不要进对话。",
+        "对我的价值": "我不做短视频，拆片本身用不上——**收藏它是因为它是「重流程打包成 agent skill」的范本**：确定性计算（ffmpeg / OCR / ASR / 镜头检测）沉到 CLI，判断与取舍写在 skill 和 `references/` 里，输出再按「agent 读的 / 人读的」拆成两份，且给 agent 一份 2k token 的入口索引控制上下文。这套分层 + 证据优先 + 「待确认」的写法，可以直接搬到我的投研流程（比如把一份年报拆成「确定性抽取 + 判断层 + 分层索引」）。真正要做短视频复刻时，一条 `pipx install` 就能上。",
+        "实践心得（待实践）": "> 用户手动实践后，把踩坑、结论、是否推荐写在这里。未实践前保留「待实践」。"
+      },
+      "body": "## 一句话\n视频制作的**逆向工程工具**——把一条视频逐镜头拆开，判定每一镜是实拍、AI 生成、3D 渲染还是代码模板渲染，再给出可执行的复刻方案；以 **Agent Skill + CLI** 形式交付，产物是给 agent 读的分层 `VIDEO.md` 和给人看的 `report.html`。\n\n## 内容与亮点\n- **11 类镜头来源判定**：实拍 / 影视片段 / AI 视频 / 数字人 / 3D 渲染 / 2D 动画 / 定格动画 / 代码模板渲染 / 录屏截图 / 静态图推拉 / 静帧；实拍镜头再判有没有被 AI 加工（换脸、对口型、风格化、换背景），填进 `ai_edits`\n- **后期叠加层**：逐句字幕时间轴（可导 SRT / ASS）、颜色描边关键词高亮、花字、章节牌、贴纸 / GIF / 表情包 / 画中画、版式模板，以及哪些音效卡在文字弹出上\n- **声音分层**：人声是 TTS 还是真人、BGM 风格 / BPM / 段落、音效的时间点与对应画面事件、切镜是否卡拍；重点是判断**声音是 AI 生成还是现成素材**，不确定就标「待确认」并给确认方法\n- **双产物 + 分层阅读**：`VIDEO.md`（卡片 + 概览 + 地图，约 2k token 先读，再按需展开 `video/timeline.md` → `video/shots/<编号>.md`）给 agent，`report.html` / PDF 给人；明确要求「不要读几十万字的 `breakdown.json`」\n- **证据优先原则**：每个结论必须带证据，判不了就写「实拍还是 AI 待确认（倾向 AI 70%）」，禁止编一个确定答案\n- **VLM 可选不强制**：不配 VLM 靠像素统计、帧率、OCR、元数据也能跑完，只是实拍 / AI / 3D 的区分明显变弱；agent 自己能看图时就是这次的 VLM\n- **魔术 / 高光专项**：逐帧找魔术揭秘的变化点并给慢放片段；可按需抓反转、高潮、穿帮\n- **工程体量**：988 个文件，`skills/rea-video/SKILL.md` 22 KB + 11 篇 `references/`（taxonomy 16 KB、remake、audio、review、setup 等），一个 Python CLI 承载确定性部分（ffmpeg 抽帧、OCR、ASR、镜头检测），skill 承载判断\n\n## 如何使用\n```bash\n# 依赖：ffmpeg、Python ≥ 3.10（可选 [ocr] 字幕识别、[asr] 语音识别）\npipx install \"rea-video[ocr] @ git+https://github.com/JuneYaooo/rea-video\"\nrea-video --help\n```\n```bash\n# ① 小格总览图定切点 ② 拆解 ③ 看紧凑摘要\nrea-video survey ref.mp4 -o out/ref\nrea-video decompose ref.mp4 -o out/ref --env-file .env --vlm --lang zh --ocr-lang zh\nrea-video summary out/ref/breakdown.json\n```\n装 Skill 有两种：仓库带 `.agents/plugins/marketplace.json` / `.claude-plugin` / `.codex-plugin` 三套清单，可直接 `claude plugin marketplace add` / `codex plugin marketplace add`；也可以 `bash scripts/install_skill.sh` 把 `skills/rea-video` 链到各 agent 的技能目录。VLM 走 `GEMINI_API_KEY` 或 `REA_VLM_BASE_URL` / `REA_VLM_API_KEY` / `REA_VLM_MODEL`（可逗号分隔多个模型，前一个失败自动换下一个），密钥只放 `.env`，不要进对话。\n\n## 对我的价值\n我不做短视频，拆片本身用不上——**收藏它是因为它是「重流程打包成 agent skill」的范本**：确定性计算（ffmpeg / OCR / ASR / 镜头检测）沉到 CLI，判断与取舍写在 skill 和 `references/` 里，输出再按「agent 读的 / 人读的」拆成两份，且给 agent 一份 2k token 的入口索引控制上下文。这套分层 + 证据优先 + 「待确认」的写法，可以直接搬到我的投研流程（比如把一份年报拆成「确定性抽取 + 判断层 + 分层索引」）。真正要做短视频复刻时，一条 `pipx install` 就能上。\n\n## 实践心得（待实践）\n> 用户手动实践后，把踩坑、结论、是否推荐写在这里。未实践前保留「待实践」。",
+      "file": "repos/ai-llm/rea-video.md"
     },
     {
       "name": "UZI-Skill",
@@ -434,6 +532,41 @@
       },
       "body": "## 一句话\n健身动作的结构化数据集——收录 **1324 个动作**,含动画 GIF、缩略图、肌肉群/器械数据和 6 种语言的分步说明,是 LogPress 应用的数据层。\n\n## 内容与亮点\n- **核心能力**：1324 个健身动作,带 `animation GIF`、`180×180` 缩略图、肌肉群与器械数据、6 语言分步说明\n- **数据格式**：**JSON** 结构化,可直接用于健身 App 开发\n- **生态关联**：是 LogPress 健身应用的数据层\n- **适用**：让 AI 基于它做健身小程序/App,省去自己造动作数据\n\n## 如何使用\n```bash\n# clone 后直接使用 JSON 数据\ngit clone https://github.com/hasaneyldrm/exercises-dataset\n# 或下载数据文件\n```\n- 提示词示例：「请你基于这个开源项目做一个健身的小程序给我，我自己用不需要数据库。所有 GIF 资源下载到本地，如果有包大小限制，可以采用分包策略。」\n\n## 对我的价值\n做健身 / 健康类 App 时直接可用的数据源——不用自己整理动作库。适合 AI 辅助快速搭建健身产品的数据层。值得实践。\n\n## 实践心得（待实践）\n>",
       "file": "repos/database/exercises-dataset.md"
+    },
+    {
+      "name": "kiri",
+      "repo_url": "https://github.com/libracoder/kiri",
+      "article_url": [
+        "https://runkiri.com",
+        "https://docs.runkiri.com"
+      ],
+      "category": "devops",
+      "tags": [
+        "容器",
+        "Docker",
+        "Rust",
+        "macOS",
+        "虚拟化",
+        "Kubernetes",
+        "k3s",
+        "Compose",
+        "BuildKit",
+        "本地开发"
+      ],
+      "language": "Rust",
+      "stars": 15312,
+      "status": "收藏",
+      "date_added": "2026-12-02",
+      "sections": {
+        "__lead__": "",
+        "一句话": "用 Rust 重写的**轻量容器运行时**，目标是替掉 Docker Desktop：兼容 `docker` CLI / Compose / buildx，容器启动 2.5 ms 量级、常驻 15 MB，还顺带送单节点 Kubernetes、Linux 机器和公网端口分享。",
+        "内容与亮点": "- **性能是卖点**：macOS 上 `alpine` 跑 `true` 再删除，走 Docker Engine API 的 p50 是 **2.55 ms**（Docker Desktop 213 ms、OrbStack 380 ms），p99 4.72 ms；走 `docker` CLI 是 14.2 ms（大头是 CLI 自身启动）。VM 冷启 112 ms、睡眠唤醒约 150 ms、空闲时 daemon 约 15 MB、每个容器没有 shim 常驻\n- **兼容方式很干净**：实现 Docker Engine API 并注册自己的 context，`docker --context kiri run ...` 即用；不想每次都带参数就 `docker context use kiri`，不覆盖原有 context\n- **本地域名**：每个容器一个 `http://<name>.kiri.local`，Compose 是 `<service>.<project>.kiri.local`，HTTPS 用自建 CA\n- **超出「容器」的部分**：`kiri k8s start` 约 20 秒起单节点 k3s（LoadBalancer 发布到 localhost）；`kiri machine create dev --distro ubuntu` 起带 sudo / systemd 的 Linux 机器；`kiri share 3000` 把端口或容器暴露到公网（即「免费 Ngrok 替代」）；USB 设备直通还是 beta\n- **迁移友好**：`kiri import` 从 OrbStack 或 Docker Desktop 搬镜像、卷、容器；原生窗口 + 菜单栏 + 42 种语言\n- **诚实的短板**：Linux 对比表里它 6 项赢 5 项，但**发布端口的批量吞吐只有 10.3 Gbit/s（Docker Engine 100.7）**，因为它在用户态转发——Web 应用没事，大文件传输看得出来\n- **工程样本价值**：`bench/` 里有完整可复现的六引擎对比脚本与实测报告（Ubuntu 2026-10-26、Windows 2026-10-25），`bench/results.json` 结构化存结果；自更新会校验 SHA-256 与签名",
+        "如何使用": "```bash\n# 桌面 App（装到 /Applications）\nbrew install --cask libracoder/kiri/kiri\n# 或只要 CLI + 后台服务\nbrew install libracoder/kiri/kiri && brew services start kiri && kiri setup\n\ndocker --context kiri run --rm alpine echo hello\ndocker --context kiri compose up -d\nkiri k8s start                                   # 单节点 k3s，作为 kiri kubectl context\nkiri import                                      # 从 OrbStack / Docker Desktop 迁移\n```\n要求 macOS 14+（Apple silicon 或 Intel）、Windows 10/11 + WSL 2、或主流 Linux；amd64 镜像在 Apple silicon 上经 Rosetta 运行。",
+        "对我的价值": "我机器上已经有 **colima + lima + docker 29.9.3**（context 指向 colima），「在 macOS 上跑容器」这件事已经被覆盖且稳定，所以现在不装——为一个 1 个月大、91 个 open issue 的新运行时改默认 context 不划算。**收藏的价值有两块**：一是它用独立 context 的接入方式，意味着想试随时可试、`docker context use colima` 就能退回，不用卸载任何东西；二是 `bench/` 那套六引擎可复现对比是我见过写得较扎实的性能评测样本，做量化/回测的基准报告时可以直接借它的表格与口径（同一 CLI、同一镜像、同一台机器、median + p50/p99）。",
+        "实践心得（待实践）": "> 用户手动实践后，把踩坑、结论、是否推荐写在这里。未实践前保留「待实践」。"
+      },
+      "body": "## 一句话\n用 Rust 重写的**轻量容器运行时**，目标是替掉 Docker Desktop：兼容 `docker` CLI / Compose / buildx，容器启动 2.5 ms 量级、常驻 15 MB，还顺带送单节点 Kubernetes、Linux 机器和公网端口分享。\n\n## 内容与亮点\n- **性能是卖点**：macOS 上 `alpine` 跑 `true` 再删除，走 Docker Engine API 的 p50 是 **2.55 ms**（Docker Desktop 213 ms、OrbStack 380 ms），p99 4.72 ms；走 `docker` CLI 是 14.2 ms（大头是 CLI 自身启动）。VM 冷启 112 ms、睡眠唤醒约 150 ms、空闲时 daemon 约 15 MB、每个容器没有 shim 常驻\n- **兼容方式很干净**：实现 Docker Engine API 并注册自己的 context，`docker --context kiri run ...` 即用；不想每次都带参数就 `docker context use kiri`，不覆盖原有 context\n- **本地域名**：每个容器一个 `http://<name>.kiri.local`，Compose 是 `<service>.<project>.kiri.local`，HTTPS 用自建 CA\n- **超出「容器」的部分**：`kiri k8s start` 约 20 秒起单节点 k3s（LoadBalancer 发布到 localhost）；`kiri machine create dev --distro ubuntu` 起带 sudo / systemd 的 Linux 机器；`kiri share 3000` 把端口或容器暴露到公网（即「免费 Ngrok 替代」）；USB 设备直通还是 beta\n- **迁移友好**：`kiri import` 从 OrbStack 或 Docker Desktop 搬镜像、卷、容器；原生窗口 + 菜单栏 + 42 种语言\n- **诚实的短板**：Linux 对比表里它 6 项赢 5 项，但**发布端口的批量吞吐只有 10.3 Gbit/s（Docker Engine 100.7）**，因为它在用户态转发——Web 应用没事，大文件传输看得出来\n- **工程样本价值**：`bench/` 里有完整可复现的六引擎对比脚本与实测报告（Ubuntu 2026-10-26、Windows 2026-10-25），`bench/results.json` 结构化存结果；自更新会校验 SHA-256 与签名\n\n## 如何使用\n```bash\n# 桌面 App（装到 /Applications）\nbrew install --cask libracoder/kiri/kiri\n# 或只要 CLI + 后台服务\nbrew install libracoder/kiri/kiri && brew services start kiri && kiri setup\n\ndocker --context kiri run --rm alpine echo hello\ndocker --context kiri compose up -d\nkiri k8s start                                   # 单节点 k3s，作为 kiri kubectl context\nkiri import                                      # 从 OrbStack / Docker Desktop 迁移\n```\n要求 macOS 14+（Apple silicon 或 Intel）、Windows 10/11 + WSL 2、或主流 Linux；amd64 镜像在 Apple silicon 上经 Rosetta 运行。\n\n## 对我的价值\n我机器上已经有 **colima + lima + docker 29.9.3**（context 指向 colima），「在 macOS 上跑容器」这件事已经被覆盖且稳定，所以现在不装——为一个 1 个月大、91 个 open issue 的新运行时改默认 context 不划算。**收藏的价值有两块**：一是它用独立 context 的接入方式，意味着想试随时可试、`docker context use colima` 就能退回，不用卸载任何东西；二是 `bench/` 那套六引擎可复现对比是我见过写得较扎实的性能评测样本，做量化/回测的基准报告时可以直接借它的表格与口径（同一 CLI、同一镜像、同一台机器、median + p50/p99）。\n\n## 实践心得（待实践）\n> 用户手动实践后，把踩坑、结论、是否推荐写在这里。未实践前保留「待实践」。",
+      "file": "repos/devops/kiri.md"
     },
     {
       "name": "pinme",
